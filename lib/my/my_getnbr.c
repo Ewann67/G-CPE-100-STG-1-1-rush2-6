@@ -5,53 +5,39 @@
 ** my_getnbr
 */
 
-#include <stdio.h>
-
-int is_num(char c)
+static int my_isnumeric(char *nbr)
 {
-    if (c == '-' || c == '+')
-        return (0);
-    if (c >= '0' && c <= '9')
-        return (1);
-    return (-1);
-}
-
-int ope(char const *str)
-{
-    int i;
-    int counter;
-
-    i = 0;
-    counter = 0;
-    while (str[i] > '9' || str[i] < '0') {
-        if (str[i] == '-')
-            counter++;
-        i++;
+    if (nbr >= '1' && nbr <= '9'){
+        return 1;
+    } else {
+        return 0;
     }
-    if (counter % 2 != 0)
-        return (1);
-    else
-        return (0);
 }
 
-int my_getnbr(char const *str)
+static int nega(char *nbr)
 {
-    int nombre = 0;
-    int i = 0;
-    int is_neg;
+    int neg = 1;
 
-    is_neg = ope(str);
-    while (is_num(str[i]) == 0)
-        i++;
-    while (is_num(str[i]) == 1) {
-        if (((nombre * 10) + (str[i] - 48)) < 0) {
-            nombre = 0;
-            return (nombre);
+    for (int i = 0; nbr[i] != '\0' && my_isnumeric(nbr[i]) != 1; i++){
+        if (nbr[i] == '-'){
+            neg = neg * -1;
         }
-        nombre = ((nombre * 10) + (str[i] - 48));
+    }
+    return neg;
+}
+
+int my_getnbr(char *nbr)
+{
+    int i = 0;
+    int cmpt = 0;
+    int neg = nega(nbr);
+
+    for (int z = 0; nbr[i] == '+' || nbr[i] == '-'; z++){
         i++;
     }
-    if (ope(str) == 1)
-        nombre = -nombre;
-    return (nombre);
+    for (; nbr[i] != '\0' && my_isnumeric(nbr[i]) != 0; i++){
+        cmpt = cmpt * 10;
+        cmpt = cmpt + nbr[i] - '0';
+    }
+    return cmpt * neg;
 }
