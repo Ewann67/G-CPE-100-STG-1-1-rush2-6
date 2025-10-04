@@ -7,7 +7,6 @@ int my_put_nbr(int nb);
 void my_swap(int *a, int *b);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
-int my_getnbr(char const *str);
 void my_sort_int_array(int *tab, int size);
 int my_compute_power_rec(int nb, int power);
 int my_compute_square_root(int nb);
