@@ -57,12 +57,10 @@ static int letter_cmpt(int i, char **argv)
 
 int rush2(int argc, char **argv)
 {
-    char **str = argv;
     int result = 0;
 
-    str[1] = my_strlowcase(str[1]);
-    for (int i = 2; str[i] != NULL; i++) {
-        result = letter_cmpt(i, str);
+    for (int i = 2; argv[i] != NULL; i++) {
+        result = letter_cmpt(i, argv);
     }
     return 0;
 }
