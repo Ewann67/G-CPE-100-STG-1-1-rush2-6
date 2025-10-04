@@ -64,6 +64,11 @@ int rush2(int argc, char **argv)
 
 int main(int argc, char **argv)
 {
+    if (my_strlen(argv[1]) == 0)
+        return 84;
+    for (int i = 2; argv[i] != NULL; i++) {
+        if (argv [i][1] != '\0')
+            return 84;
+    }
     rush2(argc, argv);
-    return 0;
 }
