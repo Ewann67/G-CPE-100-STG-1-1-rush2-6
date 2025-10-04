@@ -27,6 +27,5 @@ int my_put_nbr(int nb)
         my_putchar(48 + nb / count % 10);
         count = count / 10;
     }
-    my_putchar('\n');
     return (0);
 }
