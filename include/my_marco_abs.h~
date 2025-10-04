@@ -1,8 +1,0 @@
-/*
-** EPITECH PROJECT, 2025
-** my_macro_abs
-** File description:
-** header
-*/
-
-#define ABS(value)
