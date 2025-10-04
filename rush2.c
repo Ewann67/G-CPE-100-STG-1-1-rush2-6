@@ -39,7 +39,7 @@ static int show_result(int a, int len, char **argv, int i)
     return result;
 }
 
-static void letter_cmpt(int i, char **argv)
+static int letter_cmpt(int i, char **argv)
 {
     int a = 0;
     int len = my_strlen(argv[1]);
@@ -52,12 +52,17 @@ static void letter_cmpt(int i, char **argv)
             a++;
     }
     result = show_result(a, len, argv, i);
+    return result;
 }
 
 int rush2(int argc, char **argv)
 {
-    for (int i = 2; argv[i] != NULL; i++) {
-        letter_cmpt(i, argv);
+    char **str = argv;
+    int result = 0;
+
+    str[1] = my_strlowcase(str[1]);
+    for (int i = 2; str[i] != NULL; i++) {
+        result = letter_cmpt(i, str);
     }
     return 0;
 }
@@ -67,7 +72,7 @@ int main(int argc, char **argv)
     if (my_strlen(argv[1]) == 0)
         return 84;
     for (int i = 2; argv[i] != NULL; i++) {
-        if (argv [i][1] != '\0')
+        if (argv[i][1] != '\0')
             return 84;
     }
     rush2(argc, argv);
